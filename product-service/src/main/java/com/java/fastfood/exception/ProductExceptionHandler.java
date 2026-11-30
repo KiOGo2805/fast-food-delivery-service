@@ -1,5 +1,8 @@
 package com.java.fastfood.exception;
 
+import com.java.fastfood.batch.DuplicateImportException;
+import com.java.fastfood.batch.ImportExecutionNotFoundException;
+import com.java.fastfood.batch.InvalidImportFileException;
 import com.java.fastfood.domain.dto.ProductStockError;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpStatus;
@@ -42,5 +45,20 @@ public class ProductExceptionHandler {
     }
 
     public record ErrorResponse(String message) {
+    }
+
+    @ExceptionHandler(DuplicateImportException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateImport(DuplicateImportException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResponse(exception.getMessage()));
+    }
+
+    @ExceptionHandler(InvalidImportFileException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidImportFile(InvalidImportFileException exception) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ErrorResponse(exception.getMessage()));
+    }
+
+    @ExceptionHandler(ImportExecutionNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleImportNotFound(ImportExecutionNotFoundException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponse(exception.getMessage()));
     }
 }

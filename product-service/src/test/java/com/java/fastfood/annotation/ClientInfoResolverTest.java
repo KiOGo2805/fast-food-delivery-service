@@ -1,5 +1,6 @@
 package com.java.fastfood.annotation;
 
+import com.java.fastfood.service.ProductAuditService;
 import org.springframework.core.MethodParameter;
 import java.lang.reflect.Method;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -37,6 +38,9 @@ class ClientInfoResolverTest {
 
     @MockitoBean
     private ProductService productService;
+
+    @MockitoBean
+    private ProductAuditService productAuditService;
 
     @Test
     void whenGetInfo_thenClientInfoIsResolved() throws Exception {

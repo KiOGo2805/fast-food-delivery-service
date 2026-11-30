@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.java.fastfood.domain.dto.ProductCreateRequest;
 import com.java.fastfood.domain.dto.ProductResponse;
 import com.java.fastfood.exception.ProductNotFoundException;
+import com.java.fastfood.service.ProductAuditService;
 import com.java.fastfood.service.ProductService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,6 +42,9 @@ class ProductPublicEndpointsWebMvcTest {
 
     @MockitoBean
     private ProductService productService;
+
+    @MockitoBean
+    private ProductAuditService productAuditService;
 
     @Test
     void getProducts_returnsJsonArray() throws Exception {
