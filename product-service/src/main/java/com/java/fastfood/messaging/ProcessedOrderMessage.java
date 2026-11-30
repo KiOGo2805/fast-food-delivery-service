@@ -1,5 +1,6 @@
 package com.java.fastfood.messaging;
 
+import com.java.fastfood.audit.BaseAuditEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -13,7 +14,7 @@ import java.time.OffsetDateTime;
 @Table(name = "processed_order_messages")
 @Getter
 @NoArgsConstructor
-public class ProcessedOrderMessage {
+public class ProcessedOrderMessage extends BaseAuditEntity {
 
     @Id
     @Column(name = "message_id", length = 64)

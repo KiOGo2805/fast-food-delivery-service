@@ -1,5 +1,6 @@
 package com.java.fastfood.domain.model;
 
+import com.java.fastfood.audit.BaseAuditEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -18,7 +19,7 @@ import java.math.BigDecimal;
 @Table(name = "menu_items")
 @NoArgsConstructor
 @AllArgsConstructor
-public class Product {
+public class Product extends BaseAuditEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
