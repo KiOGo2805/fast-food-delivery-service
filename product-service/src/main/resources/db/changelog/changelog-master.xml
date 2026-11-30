@@ -8,4 +8,5 @@
     <include file="db/changelog/002-order-messaging.xml" relativeToChangelogFile="false"/>
     <include file="db/changelog/003-product-active.xml" relativeToChangelogFile="false"/>
     <include file="db/changelog/004-auditing-and-envers.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/005-spring-batch.xml" relativeToChangelogFile="false"/>
 </databaseChangeLog>
