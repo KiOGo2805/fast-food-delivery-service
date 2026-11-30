@@ -11,9 +11,13 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.envers.Audited;
+import org.hibernate.envers.NotAudited;
+
 import java.math.BigDecimal;
 
 @Entity
+@Audited
 @Getter
 @Setter
 @Table(name = "menu_items")
@@ -28,6 +32,7 @@ public class Product extends BaseAuditEntity {
     @Column(nullable = false)
     private String name;
 
+    @NotAudited
     @Column(nullable = false)
     private String description;
 

@@ -5,7 +5,9 @@ import com.java.fastfood.annotation.ClientInfoData;
 import com.java.fastfood.annotation.PostCreated;
 import com.java.fastfood.domain.dto.ProductCreateRequest;
 import com.java.fastfood.domain.dto.ProductResponse;
+import com.java.fastfood.domain.dto.ProductRevisionResponse;
 import com.java.fastfood.domain.dto.ProductUpdateRequest;
+import com.java.fastfood.service.ProductAuditService;
 import com.java.fastfood.service.ProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +25,7 @@ import java.util.List;
 public class ProductController {
 
     private final ProductService productService;
+    private final ProductAuditService productAuditService;
 
     @GetMapping
     public List<ProductResponse> listAll() {
@@ -60,5 +63,11 @@ public class ProductController {
     @PreAuthorize("hasRole('ADMIN')")
     public void delete(@PathVariable Integer id) {
         productService.delete(id);
+    }
+
+    @GetMapping("/{id}/history")
+    @PreAuthorize("hasRole('ADMIN')")
+    public List<ProductRevisionResponse> getHistory(@PathVariable Integer id) {
+        return productAuditService.getProductHistory(id);
     }
 }
