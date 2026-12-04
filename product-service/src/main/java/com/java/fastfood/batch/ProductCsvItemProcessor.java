@@ -37,7 +37,7 @@ public class ProductCsvItemProcessor implements ItemProcessor<ProductCsvRow, Pro
         int stockQuantity = parseStock(row.getStockQuantity(), line);
         boolean active = parseActive(row.getActive(), line);
 
-        return productRepository.findByNameIgnoreCase(name)
+        return productRepository.findFirstByNameIgnoreCaseOrderByIdAsc(name)
                 .map(existing -> updateIfChanged(existing, name, description, category, price, stockQuantity, active))
                 .orElseGet(() -> createNew(name, description, category, price, stockQuantity, active));
     }
@@ -59,7 +59,7 @@ public class ProductCsvItemProcessor implements ItemProcessor<ProductCsvRow, Pro
                 && existing.isActive() == active;
 
         if (unchanged) {
-            return null; // Відфільтровуємо незмінений рядок
+            return null;
         }
 
         existing.setName(name);
