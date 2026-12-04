@@ -64,6 +64,11 @@ spring:
   liquibase:
     enabled: true
     change-log: classpath:db/changelog/changelog-master.xml
+  freemarker:
+    template-loader-path: classpath:/templates/
+    suffix: .ftlh
+    charset: UTF-8
+    prefer-file-system-access: false
 
 services:
   product-service:
@@ -106,3 +111,11 @@ resilience4j:
         ignoreExceptions:
           - com.java.fastfood.exception.ProductNotFoundException
           - io.github.resilience4j.circuitbreaker.CallNotPermittedException
+
+app:
+  pdf:
+    font-path: fonts/app-font.ttf
+    font-family: AppFont
+    timezone: Europe/Kyiv
+    admin-report:
+      max-records: 50

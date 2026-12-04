@@ -11,5 +11,6 @@
     <include file="db/changelog/005-order-result-inbox.xml"/>
     <include file="db/changelog/007-idempotency-keys.xml"/>
     <include file="db/changelog/008-shedlock.xml"/>
+    <include file="db/changelog/009-order-pdf-documents.xml" relativeToChangelogFile="false"/>
 
 </databaseChangeLog>
