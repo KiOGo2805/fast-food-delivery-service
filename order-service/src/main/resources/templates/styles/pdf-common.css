@@ -1,0 +1,136 @@
+@page {
+    size: A4;
+    margin: 16mm 14mm 18mm 14mm;
+    @bottom-left {
+        content: "FastFood Delivery Service";
+        font-family: 'AppFont', sans-serif;
+        font-size: 8.5pt;
+        color: #64748b;
+    }
+    @bottom-right {
+        content: "Сторінка " counter(page) " з " counter(pages);
+        font-family: 'AppFont', sans-serif;
+        font-size: 8.5pt;
+        color: #64748b;
+    }
+}
+
+body {
+    font-family: 'AppFont', sans-serif;
+    font-size: 10pt;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+    line-height: 1.4;
+}
+
+.header-box {
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+}
+
+.brand-title {
+    font-size: 16pt;
+    font-weight: bold;
+    color: #0f172a;
+    margin: 0;
+}
+
+.doc-subtitle {
+    font-size: 11pt;
+    color: #475569;
+    margin: 4px 0 0 0;
+}
+
+.meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 14px;
+    background-color: #f8fafc;
+}
+
+.meta-table td {
+    padding: 6px 8px;
+    border: 1px solid #e2e8f0;
+    font-size: 9.5pt;
+}
+
+.meta-label {
+    font-weight: bold;
+    color: #334155;
+    width: 24%;
+}
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    margin-bottom: 14px;
+    -fs-table-paginate: paginate;
+}
+
+.items-table thead {
+    display: table-header-group;
+}
+
+.items-table tr {
+    page-break-inside: avoid;
+}
+
+.items-table th {
+    background-color: #0f172a;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: left;
+    padding: 7px 8px;
+    border: 1px solid #0f172a;
+    font-size: 9pt;
+}
+
+.items-table td {
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 9pt;
+    vertical-align: top;
+}
+
+.items-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.summary-box {
+    width: 55%;
+    margin-left: auto;
+    border-collapse: collapse;
+    page-break-inside: avoid;
+}
+
+.summary-box td {
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 9.5pt;
+}
+
+.summary-total td {
+    background-color: #f1f5f9;
+    font-weight: bold;
+    font-size: 10.5pt;
+    color: #0f172a;
+}
+
+.footer-note {
+    margin-top: 18px;
+    padding-top: 8px;
+    border-top: 1px dashed #94a3b8;
+    font-size: 8.5pt;
+    color: #64748b;
+}
