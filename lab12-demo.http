@@ -1,0 +1,67 @@
+@orderUrl = http://localhost:8081
+@keycloakUrl = http://localhost:8080/realms/course-realm/protocol/openid-connect/token
+
+### 0.1. Токен клієнта bob
+POST {{keycloakUrl}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=backend-app&username=bob&password=bob123
+
+> {% client.global.set("token_bob", response.body.access_token); %}
+
+### 0.2. Токен адміністратора alice
+POST {{keycloakUrl}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=backend-app&username=alice&password=alice123
+
+> {% client.global.set("token_alice", response.body.access_token); %}
+
+### 1. Створити замовлення на суму >= 300 грн (спрацює знижка 10% у Java Print DTO)
+POST {{orderUrl}}/api/orders
+Authorization: Bearer {{token_bob}}
+Content-Type: application/json
+
+{
+  "deliveryAddress": "м. Чернівці, вул. Головна, 15",
+  "needsCutlery": true,
+  "items": [
+    { "productId": 1, "quantity": 2 },
+    { "productId": 2, "quantity": 2 }
+  ]
+}
+
+> {% client.global.set("orderId", response.body.id); %}
+
+### 2. Отримати PDF-квитанцію замовлення (пункти 2, 3, 4) -> збережеться у файл order-receipt.pdf
+GET {{orderUrl}}/api/orders/{{orderId}}/receipt.pdf
+Authorization: Bearer {{token_bob}}
+
+>> ./order-receipt.pdf
+
+### 3. Перша генерація другого документа (рахунок-фактура, пункт 7)
+### Перевір заголовок відповіді: X-Document-Source: GENERATED
+GET {{orderUrl}}/api/orders/{{orderId}}/invoice.pdf
+Authorization: Bearer {{token_bob}}
+
+>> ./order-invoice-1.pdf
+
+### 4. ПІСЛЯ ВИКОНАННЯ ЗАПИТУ 3 ЗРОБИ: docker compose restart order-service
+### Потім запусти цей запит 4 (пункт 8):
+### У відповіді буде X-Document-Source: STORAGE, а в логах - "Returning stored INVOICE PDF ... from database"
+GET {{orderUrl}}/api/orders/{{orderId}}/invoice.pdf
+Authorization: Bearer {{token_bob}}
+
+>> ./order-invoice-after-restart.pdf
+
+### 5. Адмінський PDF-звіт зі списком замовлень (пункт 5)
+GET {{orderUrl}}/api/admin/orders/report/pdf
+Authorization: Bearer {{token_alice}}
+
+>> ./admin-orders-report.pdf
+
+### 6. Потокове вивантаження всього списку замовлень у CSV (User Story)
+GET {{orderUrl}}/api/admin/orders/export/csv
+Authorization: Bearer {{token_alice}}
+
+>> ./orders-export.csv

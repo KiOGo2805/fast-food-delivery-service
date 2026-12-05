@@ -1,14 +1,18 @@
 package com.java.fastfood.pdf.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
 import java.util.List;
 
-public record AdminOrdersReportPdfDto(
-        String reportTitle,
-        String generatedAtFormatted,
-        String timezone,
-        int totalOrdersCount,
-        int totalItemsSold,
-        String grandTotalFormatted,
-        List<AdminOrderSummaryPrintDto> orders
-) {
+@Getter
+@AllArgsConstructor
+public class AdminOrdersReportPdfDto {
+    private final String reportTitle;
+    private final String generatedAtFormatted;
+    private final String timezone;
+    private final int totalOrdersCount;
+    private final int totalItemsSold;
+    private final String grandTotalFormatted;
+    private final List<AdminOrderSummaryPrintDto> orders;
 }

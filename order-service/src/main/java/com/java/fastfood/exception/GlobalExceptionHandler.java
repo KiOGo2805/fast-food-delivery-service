@@ -84,4 +84,16 @@ public class GlobalExceptionHandler {
                 new ApplicationErrorResponse("Product lookup rejected: circuit breaker is OPEN"),
                 HttpStatus.SERVICE_UNAVAILABLE);
     }
+
+    @ExceptionHandler(com.java.fastfood.pdf.PdfReportLimitExceededException.class)
+    public ResponseEntity<ApplicationErrorResponse> handle(com.java.fastfood.pdf.PdfReportLimitExceededException ex) {
+        log.warn("PdfReportLimitExceededException: {}", ex.getMessage());
+        return new ResponseEntity<>(new ApplicationErrorResponse(ex), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(com.java.fastfood.pdf.PdfGenerationException.class)
+    public ResponseEntity<ApplicationErrorResponse> handle(com.java.fastfood.pdf.PdfGenerationException ex) {
+        log.error("PdfGenerationException: ", ex);
+        return new ResponseEntity<>(new ApplicationErrorResponse(ex), HttpStatus.INTERNAL_SERVER_ERROR);
+    }
 }
